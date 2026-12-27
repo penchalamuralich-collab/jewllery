@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="category-section">
+
+    <h2 class="section-title">{{ category_name }} Collection</h2>
+
+    <p style="text-align:center; margin-bottom:30px;">
+        Discover Our Beautiful {{ category_name }} Jewellery Designs
+    </p>
+
+    <div class="product-grid">
+
+        {% if products %}
+
+            {% for product in products %}
+
+            <div class="product-card">
+
+                <img src="{{ product.image }}"
+                     alt="{{ product.name }}">
+
+                <h3>{{ product.name }}</h3>
+
+                <p>₹{{ product.price }}</p>
+
+                <a href="{{ url_for('product_details', product_id=product.id) }}"
+                   class="btn">
+                    View Details
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p style="text-align:center;">
+                No products available in this category.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

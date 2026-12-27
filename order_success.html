@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="order-success-section">
+
+    <div style="text-align:center; padding:60px 20px;">
+
+        <h1 style="color:green;">🎉 Order Placed Successfully!</h1>
+
+        <p style="margin:20px 0;">
+            Thank you for shopping with Sri Anandha Jewelers.
+        </p>
+
+        {% if order_id %}
+            <h3>Order ID: #{{ order_id }}</h3>
+        {% endif %}
+
+        <p>Your jewellery order has been received successfully.</p>
+
+        <p>We will contact you regarding your delivery.</p>
+
+        <br>
+
+        <a href="{{ url_for('home') }}" class="btn">
+            Continue Shopping
+        </a>
+
+        <a href="{{ url_for('dashboard') }}" class="btn">
+            My Dashboard
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

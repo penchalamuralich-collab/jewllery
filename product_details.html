@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="product-details-section">
+
+    <div class="product-details-container">
+
+        <div class="product-image">
+            <img src="{{ product.image }}"
+                 alt="{{ product.name }}"
+                 style="width:100%; max-width:450px; border-radius:10px;">
+        </div>
+
+        <div class="product-info">
+
+            <h2>{{ product.name }}</h2>
+
+            <h3>₹{{ product.price }}</h3>
+
+            <p>{{ product.description }}</p>
+
+            <p><strong>Category:</strong> {{ product.category }}</p>
+
+            <form method="POST" action="{{ url_for('add_cart', product_id=product.id) }}">
+                <button type="submit" class="btn">
+                    Add to Cart
+                </button>
+            </form>
+
+            <form method="POST" action="{{ url_for('add_wishlist', product_id=product.id) }}">
+                <button type="submit" class="btn">
+                    Add to Wishlist
+                </button>
+            </form>
+
+            <a href="{{ url_for('collections') }}" class="btn">
+                Back to Collections
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

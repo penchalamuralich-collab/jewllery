@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="quiz-section">
+
+    <h2 class="section-title">South Indian Jewellery Quiz 💎</h2>
+
+    <p style="text-align:center; margin-bottom:25px;">
+        Answer all questions correctly to earn a 10% discount coupon!
+    </p>
+
+    <form method="POST" action="{{ url_for('quiz') }}">
+
+        {% if questions %}
+
+            {% for question in questions %}
+
+            <div class="quiz-question" style="margin-bottom:25px;">
+
+                <h3>{{ loop.index }}. {{ question.question }}</h3>
+
+                <label>
+                    <input type="radio"
+                           name="{{ question.id }}"
+                           value="1"
+                           required>
+                    {{ question.option1 }}
+                </label>
+
+                <label>
+                    <input type="radio"
+                           name="{{ question.id }}"
+                           value="2">
+                    {{ question.option2 }}
+                </label>
+
+                <label>
+                    <input type="radio"
+                           name="{{ question.id }}"
+                           value="3">
+                    {{ question.option3 }}
+                </label>
+
+                <label>
+                    <input type="radio"
+                           name="{{ question.id }}"
+                           value="4">
+                    {{ question.option4 }}
+                </label>
+
+            </div>
+
+            {% endfor %}
+
+            <button type="submit" class="btn">
+                Submit Quiz
+            </button>
+
+        {% else %}
+
+            <p>No quiz questions available.</p>
+
+        {% endif %}
+
+    </form>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="quiz-result-section">
+
+    <h2 class="section-title">Your Quiz Result 💎</h2>
+
+    {% if passed %}
+
+        <div style="text-align:center; padding:30px;">
+
+            <h2>🎉 Congratulations!</h2>
+
+            <p>You successfully passed the Jewellery Quiz.</p>
+
+            <h3>10% Discount Coupon</h3>
+
+            <h2 style="color:#b8860b;">{{ coupon_code }}</h2>
+
+            <p>Your discount coupon has been saved to your profile.</p>
+
+            <a href="{{ url_for('dashboard') }}" class="btn">
+                Go to Dashboard
+            </a>
+
+        </div>
+
+    {% else %}
+
+        <div style="text-align:center; padding:30px;">
+
+            <h2>Better Luck Next Time!</h2>
+
+            <p>You did not pass the quiz.</p>
+
+            <p>Try again to earn your 10% discount coupon.</p>
+
+            <a href="{{ url_for('quiz') }}" class="btn">
+                Try Again
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

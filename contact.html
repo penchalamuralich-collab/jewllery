@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="contact-section">
+
+    <h2 class="section-title">Contact Us</h2>
+
+    <p style="text-align:center; margin-bottom:25px;">
+        We'd love to hear from you!
+    </p>
+
+    <form method="POST" action="{{ url_for('contact') }}">
+
+        <label>Your Name</label>
+
+        <input type="text"
+               name="name"
+               placeholder="Enter your name"
+               required>
+
+        <label>Email Address</label>
+
+        <input type="email"
+               name="email"
+               placeholder="Enter your email"
+               required>
+
+        <label>Subject</label>
+
+        <input type="text"
+               name="subject"
+               placeholder="Enter subject"
+               required>
+
+        <label>Your Message</label>
+
+        <textarea name="message"
+                  rows="5"
+                  placeholder="Write your message here"
+                  required></textarea>
+
+        <button type="submit" class="btn">
+            Send Message
+        </button>
+
+    </form>
+
+    <div style="text-align:center; padding:20px;">
+
+        <h3>Sri Anandha Jewelers</h3>
+
+        <p>South Indian Bridal Jewellery Exhibition & E-Commerce</p>
+
+        <p>Thank you for visiting us!</p>
+
+    </div>
+
+</section>
+
+{% endblock %}

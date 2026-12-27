@@ -1,0 +1,286 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Sri Anandha Jewelers{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+
+    <div class="hero-content">
+        <span class="hero-label">SOUTH INDIAN BRIDAL COLLECTION</span>
+
+        <h1>
+            Celebrate Your Wedding with
+            <span>Timeless South Indian Jewellery</span>
+        </h1>
+
+        <p>
+            Discover the beauty of traditional temple jewellery,
+            elegant harams and stunning bridal collections.
+        </p>
+
+        <a href="{{ url_for('collections') }}" class="btn btn-gold">
+            Explore Collections
+        </a>
+    </div>
+
+    <div class="hero-image">
+        <img
+            src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=1000"
+            alt="Traditional bridal jewellery">
+    </div>
+
+</section>
+
+
+<!-- WELCOME SECTION -->
+<section class="welcome-section">
+
+    <span class="section-label">WELCOME TO OUR WORLD</span>
+
+    <h2>Tradition Meets Elegance</h2>
+
+    <p>
+        At Sri Anandha Jewelers, we celebrate the richness of
+        South Indian culture through beautiful jewellery designs.
+        Every piece tells a story of tradition, beauty and elegance.
+    </p>
+
+</section>
+
+
+<!-- CATEGORIES SECTION -->
+<section class="categories-section">
+
+    <div class="section-heading">
+        <span class="section-label">EXPLORE OUR COLLECTIONS</span>
+        <h2>Shop By Category</h2>
+    </div>
+
+    <div class="category-grid">
+
+        {% set categories = [
+            "Bridal Necklaces",
+            "Haram Sets",
+            "Temple Jewellery",
+            "Antique Jewellery",
+            "Gold Bangles",
+            "Earrings",
+            "Vaddanam",
+            "Maang Tikka",
+            "Bridal Jewellery Sets"
+        ] %}
+
+        {% for category in categories %}
+
+        <a href="{{ url_for('category', category_name=category) }}"
+           class="category-card">
+
+            <div class="category-image">
+                {% if category == "Bridal Necklaces" %}
+                    <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600" alt="{{ category }}">
+                {% elif category == "Haram Sets" %}
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600" alt="{{ category }}">
+                {% elif category == "Temple Jewellery" %}
+                    <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600" alt="{{ category }}">
+                {% elif category == "Antique Jewellery" %}
+                    <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600" alt="{{ category }}">
+                {% elif category == "Gold Bangles" %}
+                    <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600" alt="{{ category }}">
+                {% elif category == "Earrings" %}
+                    <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?w=600" alt="{{ category }}">
+                {% elif category == "Vaddanam" %}
+                    <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600" alt="{{ category }}">
+                {% elif category == "Maang Tikka" %}
+                    <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600" alt="{{ category }}">
+                {% else %}
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600" alt="{{ category }}">
+                {% endif %}
+            </div>
+
+            <h3>{{ category }}</h3>
+
+            <span>Explore Collection →</span>
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- FEATURED PRODUCTS -->
+<section class="featured-section">
+
+    <div class="section-heading">
+        <span class="section-label">HANDPICKED FOR YOU</span>
+        <h2>Featured Jewellery</h2>
+        <p>Discover our beautiful traditional jewellery designs.</p>
+    </div>
+
+    <div class="product-grid">
+
+        {% for product in products %}
+
+        <div class="product-card">
+
+            <a href="{{ url_for('product_details', product_id=product.id) }}"
+               class="product-image">
+
+                <img src="{{ product.image }}"
+                     alt="{{ product.name }}">
+
+            </a>
+
+            <div class="product-info">
+
+                <span class="product-category">
+                    {{ product.category }}
+                </span>
+
+                <h3>
+                    <a href="{{ url_for('product_details', product_id=product.id) }}">
+                        {{ product.name }}
+                    </a>
+                </h3>
+
+                <p class="product-price">
+                    ₹{{ "%.2f"|format(product.price) }}
+                </p>
+
+                <div class="product-actions">
+
+                    <form action="{{ url_for('add_wishlist', product_id=product.id) }}"
+                          method="POST">
+                        <button type="submit" class="btn btn-outline">
+                            ♡ Wishlist
+                        </button>
+                    </form>
+
+                    <form action="{{ url_for('add_cart', product_id=product.id) }}"
+                          method="POST">
+                        <button type="submit" class="btn btn-gold">
+                            Add to Cart
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <p>No products available currently.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="center-button">
+        <a href="{{ url_for('collections') }}" class="btn btn-dark">
+            View All Collections
+        </a>
+    </div>
+
+</section>
+
+
+<!-- QUIZ PROMOTION -->
+<section class="quiz-banner">
+
+    <div class="quiz-banner-content">
+
+        <span class="section-label">PLAY & WIN</span>
+
+        <h2>Love Traditional Jewellery?</h2>
+
+        <p>
+            Test your knowledge with our South Indian Jewellery Quiz.
+            Score 7 or more out of 10 and earn a special 10% discount coupon.
+        </p>
+
+        <a href="{{ url_for('quiz') }}" class="btn btn-gold">
+            Take The Quiz
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- WHY CHOOSE US -->
+<section class="why-section">
+
+    <div class="section-heading">
+        <span class="section-label">OUR PROMISE</span>
+        <h2>Why Choose Sri Anandha?</h2>
+    </div>
+
+    <div class="why-grid">
+
+        <div class="why-card">
+            <span class="why-icon">✧</span>
+            <h3>Traditional Designs</h3>
+            <p>Beautiful jewellery inspired by South Indian traditions.</p>
+        </div>
+
+        <div class="why-card">
+            <span class="why-icon">♕</span>
+            <h3>Elegant Collections</h3>
+            <p>Special designs for weddings and memorable occasions.</p>
+        </div>
+
+        <div class="why-card">
+            <span class="why-icon">♡</span>
+            <h3>Customer Happiness</h3>
+            <p>We make your jewellery shopping experience special.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TESTIMONIALS -->
+<section class="testimonial-section">
+
+    <div class="section-heading">
+        <span class="section-label">CUSTOMER LOVE</span>
+        <h2>What Makes Us Special</h2>
+    </div>
+
+    <div class="testimonial-card">
+
+        <span class="testimonial-stars">★★★★★</span>
+
+        <p>
+            "Beautiful traditional jewellery collections.
+            The designs are elegant and perfect for special occasions."
+        </p>
+
+        <h3>Our Happy Customers</h3>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+<section class="home-cta">
+
+    <h2>Make Your Special Day More Beautiful</h2>
+
+    <p>Find the perfect jewellery for your unforgettable moments.</p>
+
+    <a href="{{ url_for('collections') }}" class="btn btn-gold">
+        Shop Now
+    </a>
+
+</section>
+
+{% endblock %}

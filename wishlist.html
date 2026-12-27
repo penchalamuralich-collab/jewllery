@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="wishlist-section">
+
+    <h2 class="section-title">My Wishlist ❤️</h2>
+
+    <div class="product-grid">
+
+        {% if products %}
+
+            {% for item in products %}
+
+            <div class="product-card">
+
+                <img src="{{ item.image }}" alt="{{ item.name }}">
+
+                <h3>{{ item.name }}</h3>
+
+                <p>Price: ₹{{ item.price }}</p>
+
+                <a href="{{ url_for('product_details', product_id=item.id) }}"
+                   class="btn">
+                    View Product
+                </a>
+
+                <form method="POST"
+                      action="{{ url_for('remove_wishlist', product_id=item.id) }}">
+
+                    <button type="submit" class="btn">
+                        Remove
+                    </button>
+
+                </form>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>Your wishlist is empty!</p>
+
+            <a href="{{ url_for('collections') }}" class="btn">
+                Explore Collections
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

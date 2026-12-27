@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="login-section">
+
+    <div class="login-container">
+
+        <h2>Welcome Back</h2>
+        <p>Login to JayaSudha Jewelers</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash-message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <label>Email Address</label>
+            <input type="email"
+                   name="email"
+                   placeholder="Enter your email"
+                   required>
+
+            <label>Password</label>
+            <input type="password"
+                   name="password"
+                   placeholder="Enter your password"
+                   required>
+
+            <button type="submit" class="btn">
+                Login
+            </button>
+
+            <p class="register-link">
+                Don't have an account?
+                <a href="{{ url_for('register') }}">Register Here</a>
+            </p>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}
